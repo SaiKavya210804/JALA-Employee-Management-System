@@ -2,6 +2,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createEmployee } from "../services/employeeService";
+import {
+    COUNTRIES,
+    CITIES_BY_COUNTRY,
+    SKILLS
+} from "../data/formOptions";
 
 function AddEmployee() {
     const navigate = useNavigate();
@@ -32,6 +37,16 @@ function AddEmployee() {
         }));
     };
 
+    // Reset city when the country changes
+    const handleCountryChange = (e) => {
+        setFormData((previous) => ({
+            ...previous,
+            country: e.target.value,
+            city: "",
+            other_city: false,
+        }));
+    };
+
     const handleSkillChange = (e) => {
         const { value, checked } = e.target;
 
@@ -57,9 +72,16 @@ function AddEmployee() {
             return;
         }
 
+        if (!formData.city.trim()) {
+            setError("Please select or enter a city.");
+            return;
+        }
+
         try {
             setLoading(true);
+
             await createEmployee(formData);
+
             alert("Employee added successfully!");
             navigate("/");
         } catch (err) {
@@ -71,6 +93,8 @@ function AddEmployee() {
             setLoading(false);
         }
     };
+
+    const availableCities = CITIES_BY_COUNTRY[formData.country] || [];
 
     return (
         <div className="employee-page">
@@ -152,28 +176,59 @@ function AddEmployee() {
                             name="address"
                             value={formData.address}
                             onChange={handleChange}
+                            placeholder="Enter house number, building, street, area and landmark"
+                            rows="3"
                             required
                         />
                     </div>
 
                     <div className="form-group">
                         <label>Country</label>
-                        <input
+                        <select
                             name="country"
                             value={formData.country}
-                            onChange={handleChange}
+                            onChange={handleCountryChange}
                             required
-                        />
+                        >
+                            <option value="">Select Country</option>
+
+                            {COUNTRIES.map((country) => (
+                                <option key={country} value={country}>
+                                    {country}
+                                </option>
+                            ))}
+                        </select>
                     </div>
 
                     <div className="form-group">
                         <label>City</label>
-                        <input
-                            name="city"
-                            value={formData.city}
-                            onChange={handleChange}
-                            required
-                        />
+
+                        {formData.other_city ? (
+                            <input
+                                type="text"
+                                name="city"
+                                placeholder="Enter your city"
+                                value={formData.city}
+                                onChange={handleChange}
+                                required
+                            />
+                        ) : (
+                            <select
+                                name="city"
+                                value={formData.city}
+                                onChange={handleChange}
+                                required
+                                disabled={!formData.country}
+                            >
+                                <option value="">Select City</option>
+
+                                {availableCities.map((city) => (
+                                    <option key={city} value={city}>
+                                        {city}
+                                    </option>
+                                ))}
+                            </select>
+                        )}
                     </div>
                 </div>
 
@@ -193,18 +248,7 @@ function AddEmployee() {
                     <label>Skills</label>
 
                     <div className="skills-grid">
-                        {[
-                            "C",
-                            "Java",
-                            "Python",
-                            "QA Automation",
-                            "DevOps",
-                            "Web Automation",
-                            "Full Stack Developer",
-                            "Middleware",
-                            "React",
-                            "SQL",
-                        ].map((skill) => (
+                        {SKILLS.map((skill) => (
                             <label key={skill}>
                                 <input
                                     type="checkbox"
@@ -218,7 +262,9 @@ function AddEmployee() {
                     </div>
                 </div>
 
-                {error && <p className="error-message">{error}</p>}
+                {error && (
+                    <p className="error-message">{error}</p>
+                )}
 
                 <div className="form-actions">
                     <button type="submit" disabled={loading}>

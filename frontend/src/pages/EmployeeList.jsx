@@ -1,26 +1,36 @@
 
 import { useCallback, useEffect, useState } from "react";
-import { getEmployees, deleteEmployee } from "../services/employeeService";
+import { useNavigate } from "react-router-dom";
+import {
+    getEmployees,
+    deleteEmployee
+} from "../services/employeeService";
 
 function EmployeeList() {
+    const navigate = useNavigate();
+
     const [employees, setEmployees] = useState([]);
     const [search, setSearch] = useState("");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
+    // Fetch employees from the backend
     const fetchEmployees = useCallback(async () => {
         try {
             const data = await getEmployees(search);
             setEmployees(data);
             setError("");
         } catch (err) {
-            setError("Unable to load employees. Please check the backend.");
+            setError(
+                "Unable to load employees. Please check the backend."
+            );
             console.error(err);
         } finally {
             setLoading(false);
         }
     }, [search]);
 
+    // Load employees whenever the search value changes
     useEffect(() => {
         let ignore = false;
 
@@ -34,7 +44,9 @@ function EmployeeList() {
                 }
             } catch (err) {
                 if (!ignore) {
-                    setError("Unable to load employees. Please check the backend.");
+                    setError(
+                        "Unable to load employees. Please check the backend."
+                    );
                     console.error(err);
                 }
             } finally {
@@ -51,6 +63,7 @@ function EmployeeList() {
         };
     }, [search]);
 
+    // Delete an employee after confirmation
     const handleDelete = async (employeeId) => {
         const confirmed = window.confirm(
             "Are you sure you want to delete this employee?"
@@ -68,11 +81,19 @@ function EmployeeList() {
         }
     };
 
+    // Navigate to the selected employee's edit page
+    const handleEdit = (employeeId) => {
+        navigate(`/edit-employee/${employeeId}`);
+    };
+
     return (
         <div className="employee-page">
+
+            {/* Page heading */}
             <h1>Employee Management</h1>
             <p>View and manage employee records.</p>
 
+            {/* Employee search */}
             <div className="employee-toolbar">
                 <input
                     type="text"
@@ -82,10 +103,14 @@ function EmployeeList() {
                 />
             </div>
 
+            {/* Loading and error messages */}
             {loading && <p>Loading employees...</p>}
 
-            {error && <p className="error-message">{error}</p>}
+            {error && (
+                <p className="error-message">{error}</p>
+            )}
 
+            {/* Employee records table */}
             {!loading && !error && (
                 <>
                     <p>Total Employees: {employees.length}</p>
@@ -110,19 +135,45 @@ function EmployeeList() {
                                     employees.map((employee) => (
                                         <tr key={employee.employee_id}>
                                             <td>
-                                                {employee.first_name} {employee.last_name}
+                                                {employee.first_name}{" "}
+                                                {employee.last_name}
                                             </td>
-                                            <td>{employee.mobile_number}</td>
-                                            <td>{employee.email}</td>
-                                            <td>{employee.gender}</td>
-                                            <td>{employee.date_of_birth}</td>
-                                            <td>{employee.country}</td>
-                                            <td>{employee.city}</td>
+
                                             <td>
+                                                {employee.mobile_number}
+                                            </td>
+
+                                            <td>{employee.email}</td>
+
+                                            <td>{employee.gender}</td>
+
+                                            <td>
+                                                {employee.date_of_birth}
+                                            </td>
+
+                                            <td>{employee.country}</td>
+
+                                            <td>{employee.city}</td>
+
+                                            {/* Edit and Delete actions */}
+                                            <td>
+                                                <button
+                                                    className="edit-button"
+                                                    onClick={() =>
+                                                        handleEdit(
+                                                            employee.employee_id
+                                                        )
+                                                    }
+                                                >
+                                                    Edit
+                                                </button>
+
                                                 <button
                                                     className="delete-button"
                                                     onClick={() =>
-                                                        handleDelete(employee.employee_id)
+                                                        handleDelete(
+                                                            employee.employee_id
+                                                        )
                                                     }
                                                 >
                                                     Delete
@@ -132,7 +183,9 @@ function EmployeeList() {
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan="8">No employees found.</td>
+                                        <td colSpan="8">
+                                            No employees found.
+                                        </td>
                                     </tr>
                                 )}
                             </tbody>
