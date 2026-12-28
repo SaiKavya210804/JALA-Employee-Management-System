@@ -1,0 +1,158 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f3f5f9;
+    color: #263445;
+}
+
+.app-container {
+    min-height: 100vh;
+}
+
+.app-header {
+    background: #183b63;
+    color: white;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.app-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.app-header nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.app-header a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 8px 0;
+}
+
+.app-header a:hover {
+    color: #c9e2ff;
+}
+
+.main-content {
+    padding: 35px 40px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.employee-page h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+    color: #183b63;
+}
+
+.employee-page > p {
+    color: #687586;
+    margin: 0 0 20px;
+}
+
+.employee-toolbar {
+    margin: 22px 0 16px;
+}
+
+.employee-toolbar input {
+    width: 380px;
+    max-width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccd4df;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+.employee-toolbar input:focus {
+    border-color: #3478bd;
+    box-shadow: 0 0 0 3px rgba(52, 120, 189, 0.12);
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid #e1e6ed;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1050px;
+}
+
+th,
+td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #edf0f4;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+th {
+    background: #eaf0f7;
+    color: #263f5c;
+    font-weight: 600;
+}
+
+tbody tr:hover {
+    background: #f7faff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.delete-button {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.delete-button:hover {
+    background: #bb2635;
+}
+
+.error-message {
+    color: #dc3545;
+}
+
+@media (max-width: 768px) {
+    .app-header {
+        padding: 16px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .app-header nav {
+        gap: 20px;
+    }
+
+    .main-content {
+        padding: 24px 16px;
+    }
+}

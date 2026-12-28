@@ -1,0 +1,32 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+backend/venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Python cache and test files
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Node dependencies
+frontend/node_modules/
+
+# Production build
+frontend/dist/
+
+# Local editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
