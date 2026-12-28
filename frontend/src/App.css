@@ -1,4 +1,9 @@
 
+/* =====================================================
+   1. GLOBAL STYLES
+   Applies to the entire application
+===================================================== */
+
 * {
     box-sizing: border-box;
 }
@@ -13,6 +18,12 @@ body {
 .app-container {
     min-height: 100vh;
 }
+
+
+/* =====================================================
+   2. HEADER AND NAVIGATION
+   Styles the JALA Academy header and navigation links
+===================================================== */
 
 .app-header {
     background: #183b63;
@@ -47,6 +58,12 @@ body {
     color: #c9e2ff;
 }
 
+
+/* =====================================================
+   3. MAIN CONTENT AND PAGE HEADINGS
+   Controls the common page layout and headings
+===================================================== */
+
 .main-content {
     padding: 35px 40px;
     max-width: 1500px;
@@ -63,6 +80,12 @@ body {
     color: #687586;
     margin: 0 0 20px;
 }
+
+
+/* =====================================================
+   4. EMPLOYEE LIST - SEARCH BAR
+   Styles the employee search input
+===================================================== */
 
 .employee-toolbar {
     margin: 22px 0 16px;
@@ -83,6 +106,12 @@ body {
     border-color: #3478bd;
     box-shadow: 0 0 0 3px rgba(52, 120, 189, 0.12);
 }
+
+
+/* =====================================================
+   5. EMPLOYEE LIST - TABLE
+   Styles the employee records table and its container
+===================================================== */
 
 .table-container {
     width: 100%;
@@ -122,6 +151,12 @@ tbody tr:last-child td {
     border-bottom: none;
 }
 
+
+/* =====================================================
+   6. EMPLOYEE LIST - ACTION BUTTONS
+   Styles the Delete button in the employee table
+===================================================== */
+
 .delete-button {
     background: #dc3545;
     color: white;
@@ -136,9 +171,209 @@ tbody tr:last-child td {
     background: #bb2635;
 }
 
+
+/* =====================================================
+   7. ADD EMPLOYEE - FORM CONTAINER
+   Styles the main employee registration form
+===================================================== */
+
+.employee-form {
+    background: #ffffff;
+    padding: 28px 32px;
+    border: 1px solid #e1e6ed;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    max-width: 1000px;
+    margin-top: 24px;
+}
+
+
+/* =====================================================
+   8. ADD EMPLOYEE - FORM GRID
+   Arranges input fields in two columns
+===================================================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 28px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group > label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #34445a;
+}
+
+
+/* =====================================================
+   9. ADD EMPLOYEE - INPUT FIELDS
+   Styles text inputs, dropdowns and text areas
+===================================================== */
+
+.form-group input:not([type="checkbox"]),
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ccd4df;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #263445;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #3478bd;
+    box-shadow: 0 0 0 3px rgba(52, 120, 189, 0.12);
+}
+
+.form-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+/* Makes Address occupy the complete row */
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* =====================================================
+   10. ADD EMPLOYEE - OTHER CITY CHECKBOX
+   Styles the Other City checkbox
+===================================================== */
+
+.checkbox-group {
+    margin: 22px 0;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.checkbox-group input {
+    width: 16px;
+    height: 16px;
+    accent-color: #183b63;
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   11. ADD EMPLOYEE - SKILLS SECTION
+   Arranges skill checkboxes in three columns
+===================================================== */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 20px;
+    margin-top: 12px;
+    padding: 18px;
+    background: #f7f9fc;
+    border: 1px solid #e1e6ed;
+    border-radius: 6px;
+}
+
+.skills-grid label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.skills-grid input {
+    width: 16px;
+    height: 16px;
+    accent-color: #183b63;
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   12. ADD EMPLOYEE - FORM ACTION BUTTONS
+   Styles Save Employee and Cancel buttons
+===================================================== */
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.form-actions button {
+    border: none;
+    padding: 11px 22px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Save button */
+
+.form-actions button[type="submit"] {
+    background: #183b63;
+    color: white;
+}
+
+.form-actions button[type="submit"]:hover {
+    background: #245582;
+}
+
+/* Disabled Save button while submitting */
+
+.form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Cancel button */
+
+.form-actions .cancel-button {
+    background: #e8edf3;
+    color: #34445a;
+}
+
+.form-actions .cancel-button:hover {
+    background: #d9e0e9;
+}
+
+
+/* =====================================================
+   13. ERROR MESSAGES
+   Displays validation and API error messages
+===================================================== */
+
 .error-message {
     color: #dc3545;
+    font-size: 14px;
+    margin-top: 12px;
 }
+
+
+/* =====================================================
+   14. RESPONSIVE DESIGN - TABLETS
+   Adjusts the layout for screens up to 768px
+===================================================== */
 
 @media (max-width: 768px) {
     .app-header {
@@ -154,5 +389,39 @@ tbody tr:last-child td {
 
     .main-content {
         padding: 24px 16px;
+    }
+}
+
+
+/* =====================================================
+   15. RESPONSIVE DESIGN - MOBILE
+   Adjusts the form and skills layout for smaller screens
+===================================================== */
+
+@media (max-width: 700px) {
+    .employee-form {
+        padding: 20px 16px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
     }
 }

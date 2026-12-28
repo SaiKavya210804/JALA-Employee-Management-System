@@ -1,6 +1,7 @@
 
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import EmployeeList from "./pages/EmployeeList";
+import AddEmployee from "./pages/AddEmployee";
 import "./App.css";
 
 function App() {
@@ -21,7 +22,7 @@ function App() {
                         <Route path="/" element={<EmployeeList />} />
                         <Route
                             path="/add-employee"
-                            element={<h2>Add Employee page coming next</h2>}
+                            element={<AddEmployee />}
                         />
                     </Routes>
                 </main>
