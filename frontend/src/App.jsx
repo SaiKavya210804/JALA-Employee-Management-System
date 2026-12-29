@@ -20,6 +20,8 @@ import Images from "./pages/Images";
 import Slider from "./pages/Slider";
 import Tooltip from "./pages/Tooltip";
 import Popup from "./pages/Popup";
+import Links from "./pages/Links";
+import CSSProperties from "./pages/CSSProperties";
 
 import "./App.css";
 
@@ -134,6 +136,14 @@ function FeaturePlaceholder() {
         return <Popup />;
     }
 
+    if (feature === "links") {
+        return <Links />;
+    }
+    
+    if (feature === "css-properties") {
+        return <CSSProperties />;
+    }
+
     const title = featureTitles[feature] || "Feature";
 
     return (
@@ -169,7 +179,7 @@ function SettingsPlaceholder() {
 function Sidebar() {
     const [employeeOpen, setEmployeeOpen] = useState(true);
     const [moreOpen, setMoreOpen] = useState(true);
-
+    
     return (
         <aside className="sidebar">
 
