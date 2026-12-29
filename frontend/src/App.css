@@ -1820,3 +1820,141 @@ tbody tr:last-child td {
         padding: 18px;
     }
 }
+
+/* =====================================================
+   26. TOOLTIP
+===================================================== */
+
+.tooltip-page {
+    animation: fadeIn 0.3s ease;
+}
+
+.tooltip-card {
+    background: #ffffff;
+    min-height: 220px;
+    margin-top: 24px;
+    padding: 40px 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tooltip-wrapper {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+}
+
+.tooltip-button {
+    background: #3478bd;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.tooltip-button:hover {
+    background: #183b63;
+}
+
+.tooltip-text {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+
+    background: #222222;
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+}
+
+.tooltip-text::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-bottom-color: #222222;
+}
+
+.tooltip-wrapper:hover .tooltip-text,
+.tooltip-wrapper:focus-within .tooltip-text {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* =====================================================
+   27. POPUP
+===================================================== */
+
+.popup-page {
+    animation: fadeIn 0.3s ease;
+}
+
+.popup-card {
+    background: #ffffff;
+    max-width: 760px;
+    margin-top: 24px;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.popup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px 24px;
+}
+
+.popup-button {
+    width: 100%;
+    padding: 12px 16px;
+    background: #3478bd;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.popup-button:hover {
+    background: #183b63;
+    transform: translateY(-2px);
+}
+
+.popup-button:focus-visible {
+    outline: 3px solid #9ac5ef;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .popup-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .popup-card {
+        padding: 18px;
+    }
+}

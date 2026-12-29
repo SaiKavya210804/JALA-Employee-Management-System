@@ -18,6 +18,8 @@ import Autocomplete from "./pages/Autocomplete";
 import CollapsibleContent from "./pages/CollapsibleContent";
 import Images from "./pages/Images";
 import Slider from "./pages/Slider";
+import Tooltip from "./pages/Tooltip";
+import Popup from "./pages/Popup";
 
 import "./App.css";
 
@@ -122,6 +124,14 @@ function FeaturePlaceholder() {
 
     if (feature === "slider") {
         return <Slider />;
+    }
+
+    if (feature === "tooltip") {
+        return <Tooltip />;
+    }
+
+    if (feature === "popup") {
+        return <Popup />;
     }
 
     const title = featureTitles[feature] || "Feature";
