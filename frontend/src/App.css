@@ -1776,3 +1776,47 @@ tbody tr:last-child td {
         grid-template-columns: 1fr;
     }
 }
+
+/* =====================================================
+   25. SLIDER
+===================================================== */
+
+.slider-page {
+    animation: fadeIn 0.3s ease;
+}
+
+.slider-card {
+    background: #ffffff;
+    padding: 28px;
+    margin-top: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.slider-card label {
+    display: block;
+    color: #183b63;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.slider-card input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #3478bd;
+}
+
+.slider-current-value {
+    margin-top: 22px;
+    color: #333333;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .slider-card {
+        padding: 18px;
+    }
+}

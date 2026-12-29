@@ -17,6 +17,7 @@ import Menu from "./pages/Menu";
 import Autocomplete from "./pages/Autocomplete";
 import CollapsibleContent from "./pages/CollapsibleContent";
 import Images from "./pages/Images";
+import Slider from "./pages/Slider";
 
 import "./App.css";
 
@@ -117,6 +118,10 @@ function FeaturePlaceholder() {
 
     if (feature === "images") {
         return <Images />;
+    }
+
+    if (feature === "slider") {
+        return <Slider />;
     }
 
     const title = featureTitles[feature] || "Feature";
