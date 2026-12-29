@@ -16,6 +16,7 @@ import MultipleTabs from "./pages/MultipleTabs";
 import Menu from "./pages/Menu";
 import Autocomplete from "./pages/Autocomplete";
 import CollapsibleContent from "./pages/CollapsibleContent";
+import Images from "./pages/Images";
 
 import "./App.css";
 
@@ -112,6 +113,10 @@ function FeaturePlaceholder() {
 
     if (feature === "collapsible-content") {
         return <CollapsibleContent />;
+    }
+
+    if (feature === "images") {
+        return <Images />;
     }
 
     const title = featureTitles[feature] || "Feature";

@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import check_database_connection
 from app.routes.employees import router as employee_router
+from app.routes.images import router as image_router
 
 app = FastAPI(
     title="JALA Employee Management System",
@@ -43,3 +44,4 @@ def health_check():
 
 # Register employee CRUD routes
 app.include_router(employee_router)
+app.include_router(image_router)
