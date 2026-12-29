@@ -118,7 +118,7 @@ function EditEmployee() {
             await updateEmployee(employeeId, formData);
 
             alert("Employee updated successfully!");
-            navigate("/");
+            navigate("/employees");
         } catch (err) {
             setError(
                 err.response?.data?.detail ||
@@ -138,7 +138,7 @@ function EditEmployee() {
         return (
             <div className="employee-page">
                 <p className="error-message">{error}</p>
-                <button onClick={() => navigate("/")}>
+                <button onClick={() => navigate("/employees")}>
                     Back to Employee List
                 </button>
             </div>
@@ -348,7 +348,7 @@ function EditEmployee() {
                     <button
                         type="button"
                         className="cancel-button"
-                        onClick={() => navigate("/")}
+                        onClick={() => navigate("/employees")}
                     >
                         Cancel
                     </button>

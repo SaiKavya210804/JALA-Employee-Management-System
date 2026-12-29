@@ -1,7 +1,6 @@
 
 /* =====================================================
    1. GLOBAL STYLES
-   Applies to the entire application
 ===================================================== */
 
 * {
@@ -21,52 +20,204 @@ body {
 
 
 /* =====================================================
-   2. HEADER AND NAVIGATION
-   Styles the JALA Academy header and navigation links
+   2. TOP HEADER
 ===================================================== */
 
 .app-header {
+    height: 65px;
     background: #183b63;
     color: white;
-    padding: 18px 40px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    padding: 0 28px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 2;
 }
 
-.app-header h2 {
+.app-brand {
     margin: 0;
-    font-size: 22px;
-}
-
-.app-header nav {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-}
-
-.app-header a {
-    color: white;
-    text-decoration: none;
-    font-size: 15px;
+    font-size: 23px;
     font-weight: 600;
-    padding: 8px 0;
-}
-
-.app-header a:hover {
-    color: #c9e2ff;
+    letter-spacing: 0.5px;
 }
 
 
 /* =====================================================
-   3. MAIN CONTENT AND PAGE HEADINGS
-   Controls the common page layout and headings
+   3. APPLICATION LAYOUT
+===================================================== */
+
+.app-layout {
+    display: flex;
+    min-height: calc(100vh - 65px);
+}
+
+/* Sidebar with independent scrolling */
+
+.sidebar {
+    width: 235px;
+    flex-shrink: 0;
+    height: calc(100vh - 65px);
+    overflow-y: auto;
+    position: sticky;
+    top: 65px;
+    align-self: flex-start;
+    background: #263445;
+    color: #ffffff;
+    padding: 18px 0;
+}
+
+/* Sidebar scrollbar */
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #1e2b3a;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #52657a;
+    border-radius: 10px;
+}
+
+.sidebar-profile {
+    padding: 12px 20px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 12px;
+}
+
+.sidebar-profile h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.sidebar-profile p {
+    margin: 0;
+    color: #b9c5d2;
+    font-size: 12px;
+}
+
+.sidebar-section {
+    margin-bottom: 4px;
+}
+
+.sidebar-link,
+.sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 13px 20px;
+    color: #e8edf3;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.sidebar-link:hover,
+.sidebar-toggle:hover {
+    background: #35485e;
+    color: #ffffff;
+}
+
+.sidebar-link.active {
+    background: #3478bd;
+    color: #ffffff;
+}
+
+.sidebar-toggle {
+    font-weight: 600;
+}
+
+.sidebar-arrow {
+    font-size: 11px;
+}
+
+.sidebar-submenu {
+    background: #1e2b3a;
+    padding: 5px 0;
+}
+
+.sidebar-submenu .sidebar-link {
+    padding: 10px 20px 10px 38px;
+    font-size: 13px;
+    color: #cbd5df;
+}
+
+.sidebar-submenu .sidebar-link:hover,
+.sidebar-submenu .sidebar-link.active {
+    background: #35485e;
+    color: #ffffff;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    margin: 14px 18px;
+}
+
+
+/* =====================================================
+   4. MORE MENU - GROUPED NAVIGATION
+===================================================== */
+
+.sidebar-group {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-group-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 11px 20px 11px 30px;
+    background: transparent;
+    border: none;
+    color: #d5dee8;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sidebar-group-toggle:hover {
+    background: #35485e;
+    color: #ffffff;
+}
+
+.sidebar-group-items {
+    background: #192635;
+}
+
+.sidebar-group-items .sidebar-link {
+    padding: 10px 12px 10px 45px;
+    font-size: 12px;
+    color: #cbd5df;
+}
+
+.sidebar-group-items .sidebar-link:hover,
+.sidebar-group-items .sidebar-link.active {
+    background: #35485e;
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   5. MAIN CONTENT
 ===================================================== */
 
 .main-content {
-    padding: 35px 40px;
-    max-width: 1500px;
+    flex: 1;
+    min-width: 0;
+    padding: 32px 36px;
+    max-width: 1600px;
     margin: 0 auto;
 }
 
@@ -83,8 +234,52 @@ body {
 
 
 /* =====================================================
-   4. EMPLOYEE LIST - SEARCH BAR
-   Styles the employee search input
+   6. DASHBOARD - WELCOME SECTION
+===================================================== */
+
+.dashboard-page {
+    max-width: 1100px;
+}
+
+.dashboard-page h1 {
+    margin: 0 0 8px;
+    color: #183b63;
+    font-size: 28px;
+}
+
+.dashboard-subtitle {
+    margin: 0 0 24px;
+    color: #687586;
+    font-size: 16px;
+}
+
+.dashboard-welcome {
+    background: #ffffff;
+    border: 1px solid #e1e6ed;
+    border-radius: 6px;
+    padding: 28px;
+    line-height: 1.7;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-welcome p {
+    margin: 0 0 16px;
+    color: #4b596a;
+}
+
+.dashboard-notice {
+    background: #fff3cd;
+    border: 1px solid #ffe69c;
+    color: #664d03;
+    padding: 14px 18px;
+    border-radius: 5px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   7. EMPLOYEE LIST - SEARCH BAR
 ===================================================== */
 
 .employee-toolbar {
@@ -109,8 +304,7 @@ body {
 
 
 /* =====================================================
-   5. EMPLOYEE LIST - TABLE
-   Styles the employee records table and its container
+   8. EMPLOYEE LIST - TABLE
 ===================================================== */
 
 .table-container {
@@ -153,8 +347,7 @@ tbody tr:last-child td {
 
 
 /* =====================================================
-   6. EMPLOYEE LIST - ACTION BUTTONS
-   Styles the Delete button in the employee table
+   9. EMPLOYEE LIST - ACTION BUTTONS
 ===================================================== */
 
 .delete-button {
@@ -170,8 +363,6 @@ tbody tr:last-child td {
 .delete-button:hover {
     background: #bb2635;
 }
-
-/* Edit button */
 
 .edit-button {
     background: #3478bd;
@@ -190,8 +381,7 @@ tbody tr:last-child td {
 
 
 /* =====================================================
-   7. ADD EMPLOYEE - FORM CONTAINER
-   Styles the main employee registration form
+   10. ADD / EDIT EMPLOYEE - FORM CONTAINER
 ===================================================== */
 
 .employee-form {
@@ -206,8 +396,7 @@ tbody tr:last-child td {
 
 
 /* =====================================================
-   8. ADD EMPLOYEE - FORM GRID
-   Arranges input fields in two columns
+   11. FORM GRID
 ===================================================== */
 
 .form-grid {
@@ -230,8 +419,7 @@ tbody tr:last-child td {
 
 
 /* =====================================================
-   9. ADD EMPLOYEE - INPUT FIELDS
-   Styles text inputs, dropdowns and text areas
+   12. FORM INPUT FIELDS
 ===================================================== */
 
 .form-group input:not([type="checkbox"]),
@@ -259,16 +447,13 @@ tbody tr:last-child td {
     resize: vertical;
 }
 
-/* Makes Address occupy the complete row */
-
 .full-width {
     grid-column: 1 / -1;
 }
 
 
 /* =====================================================
-   10. ADD EMPLOYEE - OTHER CITY CHECKBOX
-   Styles the Other City checkbox
+   13. OTHER CITY CHECKBOX
 ===================================================== */
 
 .checkbox-group {
@@ -293,8 +478,7 @@ tbody tr:last-child td {
 
 
 /* =====================================================
-   11. ADD EMPLOYEE - SKILLS SECTION
-   Arranges skill checkboxes in three columns
+   14. SKILLS SECTION
 ===================================================== */
 
 .skills-grid {
@@ -326,8 +510,7 @@ tbody tr:last-child td {
 
 
 /* =====================================================
-   12. ADD EMPLOYEE - FORM ACTION BUTTONS
-   Styles Save Employee and Cancel buttons
+   15. FORM ACTION BUTTONS
 ===================================================== */
 
 .form-actions {
@@ -345,8 +528,6 @@ tbody tr:last-child td {
     cursor: pointer;
 }
 
-/* Save button */
-
 .form-actions button[type="submit"] {
     background: #183b63;
     color: white;
@@ -356,14 +537,10 @@ tbody tr:last-child td {
     background: #245582;
 }
 
-/* Disabled Save button while submitting */
-
 .form-actions button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
-
-/* Cancel button */
 
 .form-actions .cancel-button {
     background: #e8edf3;
@@ -376,8 +553,7 @@ tbody tr:last-child td {
 
 
 /* =====================================================
-   13. ERROR MESSAGES
-   Displays validation and API error messages
+   16. ERROR MESSAGES
 ===================================================== */
 
 .error-message {
@@ -388,34 +564,70 @@ tbody tr:last-child td {
 
 
 /* =====================================================
-   14. RESPONSIVE DESIGN - TABLETS
-   Adjusts the layout for screens up to 768px
+   17. RESPONSIVE DESIGN - TABLETS
 ===================================================== */
 
-@media (max-width: 768px) {
-    .app-header {
-        padding: 16px 20px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-    }
-
-    .app-header nav {
-        gap: 20px;
+@media (max-width: 900px) {
+    .sidebar {
+        width: 205px;
     }
 
     .main-content {
-        padding: 24px 16px;
+        padding: 26px 22px;
     }
 }
 
 
 /* =====================================================
-   15. RESPONSIVE DESIGN - MOBILE
-   Adjusts the form and skills layout for smaller screens
+   18. RESPONSIVE DESIGN - MOBILE
 ===================================================== */
 
 @media (max-width: 700px) {
+    .app-header {
+        height: 58px;
+        padding: 0 18px;
+    }
+
+    .app-layout {
+        min-height: calc(100vh - 58px);
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        overflow-y: visible;
+        position: static;
+        padding: 8px 0;
+    }
+
+    .sidebar-profile {
+        padding: 10px 18px;
+        margin-bottom: 5px;
+    }
+
+    .sidebar-link,
+    .sidebar-toggle {
+        padding: 11px 18px;
+    }
+
+    .sidebar-submenu .sidebar-link {
+        padding-left: 35px;
+    }
+
+    .sidebar-group-toggle {
+        padding-left: 35px;
+    }
+
+    .sidebar-group-items .sidebar-link {
+        padding-left: 48px;
+    }
+
+    .main-content {
+        padding: 22px 16px;
+    }
+
     .employee-form {
         padding: 20px 16px;
     }
@@ -433,6 +645,11 @@ tbody tr:last-child td {
     }
 }
 
+
+/* =====================================================
+   19. SMALL MOBILE SCREENS
+===================================================== */
+
 @media (max-width: 420px) {
     .skills-grid {
         grid-template-columns: 1fr;
@@ -440,5 +657,792 @@ tbody tr:last-child td {
 
     .form-actions {
         flex-direction: column;
+    }
+}
+
+
+/* =====================================================
+   20. MULTIPLE TABS
+===================================================== */
+
+.multiple-tabs-page {
+    width: 100%;
+    max-width: 1150px;
+}
+
+.multiple-tabs-heading {
+    margin-bottom: 28px;
+}
+
+.multiple-tabs-heading h1 {
+    margin-bottom: 8px;
+}
+
+.multiple-tabs-heading p {
+    color: #687586;
+    font-size: 14px;
+}
+
+/* Tab Navigation */
+
+.multiple-tabs-navigation {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.multiple-tab-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #ffffff;
+    border: 1px solid #dce3ec;
+    border-radius: 7px;
+    color: #42536a;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.multiple-tab-button:hover {
+    border-color: #3478bd;
+    background: #f3f8fd;
+}
+
+.multiple-tab-button.active {
+    background: #183b63;
+    border-color: #183b63;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(24, 59, 99, 0.16);
+}
+
+.tab-number {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+/* Tab Content Panel */
+
+.multiple-tabs-content {
+    background: #ffffff;
+    border: 1px solid #e1e6ed;
+    border-radius: 9px;
+    padding: 35px 38px;
+    min-height: 330px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.tab-content {
+    animation: tabFadeIn 0.25s ease;
+}
+
+.tab-category {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #3478bd;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.tab-content h2 {
+    margin: 0 0 22px;
+    color: #183b63;
+    font-size: 24px;
+}
+
+.tab-content p {
+    margin: 0 0 19px;
+    color: #4b596a;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.tab-content p:last-child {
+    margin-bottom: 0;
+}
+
+@keyframes tabFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+    .multiple-tabs-navigation {
+        flex-direction: column;
+    }
+
+    .multiple-tab-button {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .multiple-tabs-content {
+        padding: 24px 20px;
+    }
+
+    .tab-content h2 {
+        font-size: 21px;
+    }
+
+    .tab-content p {
+        font-size: 14px;
+    }
+}
+
+
+/* =====================================================
+   21. MENU
+===================================================== */
+
+.menu-page {
+    background: #fff;
+    padding: 28px;
+    min-height: 480px;
+    border-radius: 10px;
+    box-shadow: 0 3px 14px rgba(30, 50, 80, 0.06);
+}
+
+.menu-page h1 {
+    margin: 0 0 8px;
+    color: #263445;
+    font-size: 26px;
+}
+
+.menu-subtitle {
+    color: #7b8794;
+    margin-bottom: 25px;
+}
+
+.menu-tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid #e5eaf0;
+    margin-bottom: 25px;
+}
+
+.menu-tabs button {
+    border: none;
+    background: #f0f3f7;
+    padding: 12px 25px;
+    cursor: pointer;
+    color: #526174;
+    font-weight: 600;
+    border-radius: 7px 7px 0 0;
+    transition: 0.2s ease;
+}
+
+.menu-tabs button:hover {
+    background: #e2eaf3;
+}
+
+.menu-tabs button.active {
+    background: #287fb5;
+    color: white;
+    box-shadow: 0 -2px 0 #1e628f inset;
+}
+
+.menu-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    min-height: 280px;
+    padding: 15px;
+    background: #f7f9fc;
+    border: 1px solid #edf0f5;
+    border-radius: 9px;
+}
+
+.menu-options {
+    width: 230px;
+    flex-shrink: 0;
+}
+
+.menu-category {
+    position: relative;
+    margin-bottom: 7px;
+}
+
+.menu-category-button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 5px;
+    background: #318bb7;
+    color: white;
+    cursor: pointer;
+    text-align: left;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.menu-category-button:hover {
+    background: #226e98;
+    transform: translateX(3px);
+}
+
+.menu-submenu {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 185px;
+    z-index: 10;
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.16);
+}
+
+.menu-category:hover .menu-submenu,
+.menu-category:focus-within .menu-submenu {
+    display: block;
+}
+
+.menu-submenu button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-bottom: 1px solid #e8edf2;
+    background: white;
+    color: #34495e;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.menu-submenu button:hover {
+    background: #eaf4fb;
+    color: #176b9b;
+    padding-left: 17px;
+}
+
+.menu-selection {
+    flex: 1;
+    min-height: 200px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #e8edf2;
+    border-radius: 7px;
+    color: #34495e;
+}
+
+.menu-selection p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.menu-selection strong {
+    color: #287fb5;
+}
+
+@media (max-width: 600px) {
+    .menu-content {
+        flex-direction: column;
+    }
+
+    .menu-options {
+        width: 100%;
+    }
+
+    .menu-submenu {
+        left: 0;
+        top: 100%;
+        width: 100%;
+    }
+}
+
+
+/* =====================================================
+   22. AUTOCOMPLETE
+===================================================== */
+
+.autocomplete-page {
+    width: 100%;
+    min-height: 450px;
+    padding: 28px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.autocomplete-page h1 {
+    margin: 0 0 8px;
+    color: #263445;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.autocomplete-subtitle {
+    margin: 0 0 25px;
+    color: #718096;
+    font-size: 14px;
+}
+
+/* Tabs */
+
+.autocomplete-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #e5eaf0;
+}
+
+.autocomplete-tabs button {
+    padding: 11px 22px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: #526174;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.autocomplete-tabs button:hover {
+    color: #2379a8;
+}
+
+.autocomplete-tabs button.active {
+    border-bottom-color: #2985b5;
+    color: #2379a8;
+    font-weight: 600;
+}
+
+/* Input area */
+
+.autocomplete-content {
+    width: 100%;
+    max-width: 550px;
+}
+
+.autocomplete-content label {
+    display: block;
+    margin-bottom: 9px;
+    color: #344256;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.autocomplete-input-area {
+    position: relative;
+    width: 100%;
+}
+
+.autocomplete-input-area input {
+    display: block;
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e0;
+    border-radius: 5px;
+    outline: none;
+    background: #ffffff;
+    color: #263445;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
+
+.autocomplete-input-area input:focus {
+    border-color: #2985b5;
+    box-shadow: 0 0 0 2px rgba(41, 133, 181, 0.1);
+}
+
+/* Suggestions dropdown */
+
+.autocomplete-suggestions {
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    background: #ffffff;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+}
+
+.autocomplete-suggestions button {
+    display: block;
+    width: 100%;
+    padding: 11px 13px;
+    border: none;
+    border-bottom: 1px solid #edf0f3;
+    background: #ffffff;
+    color: #344256;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.autocomplete-suggestions button:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-suggestions button:hover {
+    background: #edf6fb;
+    color: #176b9b;
+}
+
+/* Selected tags */
+
+.selected-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.selected-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 10px;
+    border: 1px solid #c9e2f0;
+    border-radius: 5px;
+    background: #eaf5fa;
+    color: #21678e;
+    font-size: 13px;
+}
+
+.selected-tag button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #21678e;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.selected-tag button:hover {
+    background: #d3eaf5;
+}
+
+/* No matching suggestions */
+
+.no-suggestions {
+    margin: 0;
+    padding: 11px 13px;
+    border: 1px solid #e5eaf0;
+    border-radius: 5px;
+    background: #f7f9fc;
+    color: #8994a2;
+    font-size: 13px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .autocomplete-page {
+        padding: 18px;
+    }
+
+    .autocomplete-tabs button {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .autocomplete-content {
+        max-width: 100%;
+    }
+}
+
+
+/* =====================================================
+   23. COLLAPSIBLE CONTENT
+===================================================== */
+
+.collapse-page {
+    width: 100%;
+    min-height: 450px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e1e7ee;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(24, 59, 99, 0.06);
+    animation: collapseFadeIn 0.3s ease;
+}
+
+.collapse-page h1 {
+    margin: 0;
+    color: #183b63;
+    font-size: 25px;
+    font-weight: 650;
+    letter-spacing: -0.4px;
+}
+
+.collapse-subtitle {
+    margin: 9px 0 26px;
+    color: #7a8797;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* -------------------------
+   TABS
+------------------------- */
+
+.collapse-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+    padding-bottom: 0;
+    border-bottom: 1px solid #e3e9f0;
+}
+
+.collapse-tabs button {
+    position: relative;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px 6px 0 0;
+    background: transparent;
+    color: #6b7889;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.collapse-tabs button:hover {
+    background: #f2f6fb;
+    color: #3478bd;
+}
+
+.collapse-tabs button.active {
+    background: #edf4fc;
+    color: #183b63;
+    font-weight: 650;
+}
+
+.collapse-tabs button.active::after {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: #3478bd;
+    content: "";
+}
+
+/* -------------------------
+   ACCORDION CONTAINER
+------------------------- */
+
+.collapse-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.collapse-item {
+    overflow: hidden;
+    border: 1px solid #dce4ed;
+    border-radius: 7px;
+    background: #ffffff;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.collapse-item:hover {
+    border-color: #b7cde2;
+}
+
+.collapse-item:has(.collapse-trigger.open) {
+    border-color: #a9c5e0;
+    box-shadow: 0 3px 10px rgba(52, 120, 189, 0.08);
+}
+
+/* -------------------------
+   ACCORDION HEADER
+------------------------- */
+
+.collapse-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 18px;
+    border: none;
+    background: #f3f6fa;
+    color: #263f5c;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+.collapse-trigger:hover {
+    background: #eaf1f9;
+    color: #225f99;
+}
+
+.collapse-trigger.open {
+    background: #183b63;
+    color: #ffffff;
+}
+
+.collapse-trigger.open:hover {
+    background: #234d7a;
+}
+
+.collapse-trigger span:first-child {
+    padding-right: 15px;
+}
+
+/* -------------------------
+   PLUS / MINUS ICON
+------------------------- */
+
+.collapse-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    border: 1px solid #c8d6e5;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #3478bd;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.collapse-trigger.open .collapse-icon {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+/* -------------------------
+   ACCORDION CONTENT
+------------------------- */
+
+.collapse-panel {
+    padding: 20px 22px;
+    border-top: 1px solid #e6edf4;
+    background: #ffffff;
+    color: #526174;
+    font-size: 14px;
+    line-height: 1.8;
+    animation: collapsePanelOpen 0.22s ease;
+}
+
+.collapse-panel p {
+    margin: 0 0 12px;
+}
+
+.collapse-panel p:last-child {
+    margin-bottom: 0;
+}
+
+/* -------------------------
+   ANIMATIONS
+------------------------- */
+
+@keyframes collapseFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes collapsePanelOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* -------------------------
+   RESPONSIVE DESIGN
+------------------------- */
+
+@media (max-width: 768px) {
+    .collapse-page {
+        padding: 22px;
+    }
+
+    .collapse-trigger {
+        padding: 12px 14px;
+    }
+
+    .collapse-panel {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .collapse-page {
+        padding: 16px;
+    }
+
+    .collapse-page h1 {
+        font-size: 21px;
+    }
+
+    .collapse-tabs {
+        gap: 3px;
+    }
+
+    .collapse-tabs button {
+        padding: 11px 12px;
+        font-size: 12px;
+    }
+
+    .collapse-trigger {
+        font-size: 13px;
+    }
+
+    .collapse-panel {
+        font-size: 13px;
     }
 }

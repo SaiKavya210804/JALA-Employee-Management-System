@@ -83,7 +83,7 @@ function AddEmployee() {
             await createEmployee(formData);
 
             alert("Employee added successfully!");
-            navigate("/");
+            navigate("/employees");
         } catch (err) {
             setError(
                 err.response?.data?.detail ||
@@ -274,7 +274,7 @@ function AddEmployee() {
                     <button
                         type="button"
                         className="cancel-button"
-                        onClick={() => navigate("/")}
+                        onClick={() => navigate("/employees")}
                     >
                         Cancel
                     </button>
