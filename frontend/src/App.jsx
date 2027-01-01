@@ -22,8 +22,119 @@ import Tooltip from "./pages/Tooltip";
 import Popup from "./pages/Popup";
 import Links from "./pages/Links";
 import CSSProperties from "./pages/CSSProperties";
+import Frames from "./pages/Frames";
 
 import "./App.css";
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+const DEMO_EMAIL = "training@jalaacademy.com";
+const DEMO_PASSWORD = "jobprogram";
+
+function Login({ onLogin }) {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [rememberMe, setRememberMe] = useState(false);
+    const [error, setError] = useState("");
+
+    function handleSubmit(e) {
+        e.preventDefault();
+
+        if (
+            email.trim().toLowerCase() === DEMO_EMAIL &&
+            password === DEMO_PASSWORD
+        ) {
+            onLogin(rememberMe);
+        } else {
+            setError("Invalid email or password. Please try again.");
+        }
+    }
+
+    return (
+        <div className="login-page">
+
+            <div className="login-heading">
+                <h1>JALA Academy</h1>
+                <p>The world's leading academy</p>
+            </div>
+
+            <div className="login-notice">
+                Please use the demo credentials provided below to log in.
+            </div>
+
+            <div className="login-card">
+
+                <h2>Login</h2>
+
+                <p className="login-subtitle">
+                    Sign in to continue to JALA Academy
+                </p>
+
+                <form onSubmit={handleSubmit}>
+
+                    <div className="login-form-group">
+                        <label>Email</label>
+                        <input
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="Enter your email"
+                            required
+                        />
+                    </div>
+
+                    <div className="login-form-group">
+                        <label>Password</label>
+                        <input
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="Enter your password"
+                            required
+                        />
+                    </div>
+
+                    <div className="login-options">
+                        <label>
+                            <input
+                                type="checkbox"
+                                checked={rememberMe}
+                                onChange={(e) =>
+                                    setRememberMe(e.target.checked)
+                                }
+                            />
+                            Remember Me
+                        </label>
+
+                        <span>Forgot Password?</span>
+                    </div>
+
+                    {error && (
+                        <p className="login-error">{error}</p>
+                    )}
+
+                    <button
+                        type="submit"
+                        className="login-button"
+                    >
+                        Login
+                    </button>
+
+                </form>
+
+                <div className="login-demo-details">
+                    <p><strong>Demo Credentials</strong></p>
+                    <p>Email: {DEMO_EMAIL}</p>
+                    <p>Password: {DEMO_PASSWORD}</p>
+                </div>
+
+            </div>
+        </div>
+    );
+}
 
 
 /* =====================================================
@@ -142,6 +253,10 @@ function FeaturePlaceholder() {
     
     if (feature === "css-properties") {
         return <CSSProperties />;
+    }
+
+    if (feature === "frames") {
+        return <Frames />;
     }
 
     const title = featureTitles[feature] || "Feature";
@@ -305,12 +420,21 @@ function Sidebar() {
    MAIN APPLICATION LAYOUT
 ===================================================== */
 
-function AppLayout() {
+
+function AppLayout({ onLogout }) {
     return (
         <div className="app-container">
 
             <header className="app-header">
-                <h2 className="app-brand">Magnus</h2>
+                <h2 className="app-brand">JALA Academy</h2>
+
+                <button
+                    type="button"
+                    className="logout-button"
+                    onClick={onLogout}
+                >
+                    Logout
+                </button>
             </header>
 
             <div className="app-layout">
@@ -321,20 +445,11 @@ function AppLayout() {
 
                     <Routes>
 
-                        <Route
-                            path="/"
-                            element={<Dashboard />}
-                        />
+                        <Route path="/" element={<Dashboard />} />
 
-                        <Route
-                            path="/employees"
-                            element={<EmployeeList />}
-                        />
+                        <Route path="/employees" element={<EmployeeList />} />
 
-                        <Route
-                            path="/add-employee"
-                            element={<AddEmployee />}
-                        />
+                        <Route path="/add-employee" element={<AddEmployee />} />
 
                         <Route
                             path="/edit-employee/:employeeId"
@@ -372,6 +487,40 @@ function AppLayout() {
 }
 
 
+
+/* =====================================================
+   APP CONTROLLER
+===================================================== */
+
+function AppController() {
+    const [isLoggedIn, setIsLoggedIn] = useState(
+        localStorage.getItem("jalaLoggedIn") === "true"
+    );
+
+    function handleLogin(rememberMe) {
+        if (rememberMe) {
+            localStorage.setItem("jalaLoggedIn", "true");
+        } else {
+            sessionStorage.setItem("jalaLoggedIn", "true");
+        }
+
+        setIsLoggedIn(true);
+    }
+
+    function handleLogout() {
+        localStorage.removeItem("jalaLoggedIn");
+        sessionStorage.removeItem("jalaLoggedIn");
+        setIsLoggedIn(false);
+    }
+
+    if (!isLoggedIn) {
+        return <Login onLogin={handleLogin} />;
+    }
+
+    return <AppLayout onLogout={handleLogout} />;
+}
+
+
 /* =====================================================
    APP
 ===================================================== */
@@ -379,7 +528,7 @@ function AppLayout() {
 function App() {
     return (
         <BrowserRouter>
-            <AppLayout />
+            <AppController />
         </BrowserRouter>
     );
 }

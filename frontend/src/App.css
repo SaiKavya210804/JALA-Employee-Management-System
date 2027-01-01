@@ -2466,3 +2466,275 @@ tbody tr:last-child td {
     }
 }
 
+/* =====================================================
+   30. FRAMES
+===================================================== */
+
+.frames-page {
+    animation: fadeIn 0.3s ease;
+}
+
+.frames-section {
+    margin-top: 24px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #dce5ef;
+    border-radius: 10px;
+}
+
+.frames-section h2 {
+    margin: 0 0 18px;
+    color: #183b63;
+    font-size: 19px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.frame-window {
+    display: block;
+    width: 100%;
+    border: 1px solid #dce5ef;
+    border-radius: 5px;
+    background: #ffffff;
+}
+
+.frame-one {
+    height: 180px;
+}
+
+.frame-two {
+    height: 350px;
+}
+
+.frame-three {
+    height: 240px;
+}
+
+@media (max-width: 600px) {
+    .frames-section {
+        padding: 16px;
+    }
+
+    .frame-one {
+        height: 160px;
+    }
+
+    .frame-two {
+        height: 300px;
+    }
+
+    .frame-three {
+        height: 210px;
+    }
+}
+
+/* =====================================================
+   29. LOGIN PAGE
+===================================================== */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    background: #f2f4f7;
+}
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.login-heading h1 {
+    color: #183b63;
+    font-size: 30px;
+    margin: 0 0 6px;
+}
+
+.login-heading p {
+    color: #687586;
+    margin: 0;
+    font-size: 14px;
+}
+
+.login-notice {
+    width: 100%;
+    max-width: 460px;
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    background: #fff3cd;
+    border: 1px solid #ffe69c;
+    border-radius: 5px;
+    color: #664d03;
+    font-size: 14px;
+    text-align: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e1e5eb;
+    border-radius: 7px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+}
+
+.login-card h2 {
+    margin: 0 0 8px;
+    color: #263445;
+    font-size: 23px;
+    text-align: center;
+}
+
+.login-subtitle {
+    margin: 0 0 25px;
+    color: #788493;
+    font-size: 14px;
+    text-align: center;
+}
+
+.login-form-group {
+    margin-bottom: 18px;
+}
+
+.login-form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #cbd2dc;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-form-group input:focus {
+    border-color: #2874b8;
+    box-shadow: 0 0 0 2px rgba(40, 116, 184, 0.12);
+}
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 5px 0 20px;
+    font-size: 13px;
+    color: #4b5563;
+}
+
+.login-options label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.login-options input {
+    margin: 0;
+}
+
+.login-options span {
+    color: #2874b8;
+}
+
+.login-error {
+    margin: 0 0 15px;
+    color: #c62828;
+    font-size: 13px;
+}
+
+.login-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background: #183b63;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background: #245486;
+}
+
+.login-demo-details {
+    margin-top: 23px;
+    padding: 14px;
+    background: #f5f7fa;
+    border: 1px solid #e5e9ef;
+    border-radius: 5px;
+    color: #4b5563;
+    font-size: 13px;
+}
+
+.login-demo-details p {
+    margin: 5px 0;
+}
+
+
+/* =====================================================
+   30. LOGOUT BUTTON
+===================================================== */
+
+.app-header {
+    justify-content: space-between;
+}
+
+.logout-button {
+    padding: 8px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 4px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* =====================================================
+   31. LOGIN RESPONSIVE STYLES
+===================================================== */
+
+@media (max-width: 500px) {
+    .login-page {
+        padding: 25px 15px;
+    }
+
+    .login-card {
+        padding: 24px 20px;
+    }
+
+    .login-heading h1 {
+        font-size: 25px;
+    }
+
+    .login-options {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .app-header {
+        gap: 12px;
+    }
+
+    .logout-button {
+        padding: 7px 12px;
+    }
+}
